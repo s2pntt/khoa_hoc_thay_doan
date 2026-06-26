@@ -1,0 +1,28 @@
+services:
+  wordpress:
+    image:  wordpress
+    container_name: wordpress_shop
+    restart:  always
+    environment:
+      WORDPRESS_DB_HOST: data
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: 123123
+      WORDPRESS_DB_NAME: wordpress
+    ports:
+      - "8080:80"
+    depends_on:
+      - data
+    volumes:
+      - wordpress:/var/www/html
+  data:
+    image:  mysql:8.0
+    container_name: mysql_data
+    restart:  always
+    environment:
+      MYSQL_ROOT_PASSWORD:  123123
+      MYSQL_DATABASE: wordpress
+    volumes:
+      - data:/var/lib/mysql
+volumes:
+  wordpress:
+  data:
